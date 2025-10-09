@@ -25,6 +25,14 @@ Information Technology student with 3+ years of freelance experience as a Fronte
 ![GSAP](https://img.shields.io/badge/GSAP-88CE02?style=for-the-badge&logo=greensock&logoColor=black)
 
 ---
+
+### 📫 Contact me:
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/bayaniadamsasaki)
+[![TikTok](https://img.shields.io/badge/TikTok-000000?style=for-the-badge&logo=tiktok&logoColor=white)](https://www.tiktok.com/@sasakikojiro07_)
+[![Email](https://img.shields.io/badge/Email-%23EA4335.svg?style=for-the-badge&logo=gmail&logoColor=white)](mailto:badamsasaki@gmail.com)
+
+---
 ### 💻 GitHub Profile Stats
 <br>
 <p align="center">
@@ -41,13 +49,6 @@ Information Technology student with 3+ years of freelance experience as a Fronte
   </a>
 </div>
 
----
-
-### 📫 Contact me:
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/bayaniadamsasaki)
-[![TikTok](https://img.shields.io/badge/TikTok-000000?style=for-the-badge&logo=tiktok&logoColor=white)](https://www.tiktok.com/@sasakikojiro07_)
-[![Email](https://img.shields.io/badge/Email-%23EA4335.svg?style=for-the-badge&logo=gmail&logoColor=white)](mailto:badamsasaki@gmail.com)
 
 ---
 
