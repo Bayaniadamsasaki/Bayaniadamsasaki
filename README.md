@@ -1,14 +1,29 @@
 <p align="center"> <img src="https://raw.githubusercontent.com/halfrost/halfrost/master/icons/header_.png" alt="bayaniadamsasaki" /> </p>
-<h1 align="center">Hi 👋, I'm BAYANI ADAM SASAKI</h1>
-<h3 align="center">Front-End Developer</h3>
-<br>
 <p align="center"> 
   <img src="https://komarev.com/ghpvc/?username=Bayaniadamsasaki&label=Profile%20views&color=0e75b6&style=flat" alt="bayaniadamsasaki" /> 
 </p>
-</p>
+<h1 align="center">Hi 👋, I'm BAYANI ADAM SASAKI</h1>
+
+### 🛠️ Programming Language:
+  
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![Php](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
 
 ---
-<h3 align="center">💻 GitHub Profile Stats</h3>
+### 📚 Frontend Framework & Library:
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Vue.js](https://img.shields.io/badge/Vue.js-35495E?style=for-the-badge&logo=vuedotjs&logoColor=4FC08D)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![shadcn/ui](https://img.shields.io/badge/shadcn/ui-2E2E2E?style=for-the-badge&logo=shadcnui&logoColor=white)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white)
+![GSAP](https://img.shields.io/badge/GSAP-88CE02?style=for-the-badge&logo=greensock&logoColor=black)
+
+---
+### 💻 GitHub Profile Stats
 <br>
 <p align="center">
   <a href="https://github.com/Bayaniadamsasaki"><img alt="Bayani Adam Sasaki's Github Stats" src="https://denvercoder1-github-readme-stats.vercel.app/api/?username=Bayaniadamsasaki&show_icons=true&include_all_commits=true&count_private=true&theme=react&hide_border=true&bg_color=1F222E&title_color=F85D7F&icon_color=F8D866" height="192px"/></a>
@@ -16,16 +31,21 @@
 </p>
 
 ---
-
-</p>
-
+### 🏆 Trophy:
+<br>
 <div align="center">
   <a href="https://github.com/ryo-ma/Bayaniadamsasaki-trophy" title="Go to Source">
       <img align="center" width="84%" src="https://github-profile-trophy.vercel.app/?username=Bayaniadamsasaki&theme=radical&row=1&column=7&margin-h=15&margin-w=5&no-bg=true" alt="TROPHY" />
   </a>
 </div>
 
-<br><br>
+---
+
+### 📫 Contact me:
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/bayaniadamsasaki)
+[![TikTok](https://img.shields.io/badge/TikTok-000000?style=for-the-badge&logo=tiktok&logoColor=white)](https://www.tiktok.com/@sasakikojiro07_)
+[![Email](https://img.shields.io/badge/Email-%23EA4335.svg?style=for-the-badge&logo=gmail&logoColor=white)](mailto:badamsasaki@gmail.com)
 
 ---
 
