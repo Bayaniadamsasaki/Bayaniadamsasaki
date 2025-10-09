@@ -44,7 +44,7 @@ Information Technology student with 3+ years of freelance experience as a Fronte
 ### 🏆 Trophy:
 <br>
 <div align="center">
-  <a href="https://github.com/ryo-ma/Bayaniadamsasaki-trophy" title="Go to Source">
+  <a href="https://github.com/Bayaniadamsasaki" title="Go to Source">
       <img align="center" width="84%" src="https://github-profile-trophy.vercel.app/?username=Bayaniadamsasaki&theme=radical&row=1&column=7&margin-h=15&margin-w=5&no-bg=true" alt="TROPHY" />
   </a>
 </div>
