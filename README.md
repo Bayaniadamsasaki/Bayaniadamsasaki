@@ -3,7 +3,7 @@
   <img src="https://komarev.com/ghpvc/?username=Bayaniadamsasaki&label=Profile%20views&color=0e75b6&style=flat" alt="bayaniadamsasaki" /> 
 </p>
 <h1 align="center">Hi 👋, I'm BAYANI ADAM SASAKI</h1>
-Information Technology student with 3+ years of freelance experience as a Frontend Developer and UI/UX Designer. I have experience managing various projects in the technology field and am passionate about creating user-centered digital solutions while continuously growing and contributing to the industry and society.
+Information Technology student with 3+ years of freelance experience as a Programming and UI/UX Designer. I have experience managing various projects in the technology field and am passionate about creating user-centered digital solutions while continuously growing and contributing to the industry and society.
 
 ---
 ### 🛠️ Tech Stack:
