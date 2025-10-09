@@ -3,8 +3,10 @@
   <img src="https://komarev.com/ghpvc/?username=Bayaniadamsasaki&label=Profile%20views&color=0e75b6&style=flat" alt="bayaniadamsasaki" /> 
 </p>
 <h1 align="center">Hi 👋, I'm BAYANI ADAM SASAKI</h1>
+Information Technology student with 3+ years of freelance experience as a Frontend Developer and UI/UX Designer. I have experience managing various projects in the technology field and am passionate about creating user-centered digital solutions while continuously growing and contributing to the industry and society.
 
-### 🛠️ Programming Language:
+---
+### 🛠️ Tech Stack:
   
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
