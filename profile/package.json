@@ -1,0 +1,17 @@
+{
+  "name": "profile-cards",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "generate": "node src/index.mjs",
+    "generate:offline": "node src/index.mjs --offline",
+    "test": "node --test test/selfcheck.test.mjs"
+  },
+  "dependencies": {
+    "opentype.js": "^1.3.4",
+    "subset-font": "^2.4.0"
+  }
+}
