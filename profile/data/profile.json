@@ -1,0 +1,198 @@
+{
+  "name": "Bayani Adam Sasaki",
+  "handle": "Bayaniadamsasaki",
+  "theme": "dark",
+  "headline": "Programming & UI/UX Designer",
+  "tagline": "Information Technology graduate with 3+ years of experience crafting user-centered web and mobile apps.",
+  "location": "Mataram, NTB, Indonesia",
+  "availability": "Open to collaboration",
+  "current": {
+    "role": "Network Operations Center (NOC)",
+    "company": "Bumigora University",
+    "since": "2026-06"
+  },
+  "experienceStart": "2022-11",
+  "experience": [
+    {
+      "role": "Network Operations Center (NOC)",
+      "company": "Bumigora University",
+      "start": "2026-06",
+      "end": null,
+      "highlights": [
+        "Built NOC UBG real-time monitoring with Laravel & React",
+        "Managed MikroTik, OSPF/SNMP telemetry & server security"
+      ]
+    },
+    {
+      "role": "Freelance Software Dev & UI/UX",
+      "company": "aisaDev Software House",
+      "start": "2024-11",
+      "end": null,
+      "highlights": [
+        "Designed user-centric UI and Figma design systems",
+        "Conducted UX research, prototyping & usability testing"
+      ]
+    },
+    {
+      "role": "UI/UX Designer",
+      "company": "PT Biro Dinamika Psikologis",
+      "start": "2024-12",
+      "end": "2025-12",
+      "highlights": [
+        "Designed Dinamicare App for client & psychologist flows",
+        "Built structured wireframes, hi-fi UI & prototypes"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor in Information Technology · GPA 3.77/4.00",
+      "school": "Universitas Bumigora",
+      "year": "2022 - 2026"
+    },
+    {
+      "degree": "Student Exchange (PMM 3) · Information Technology",
+      "school": "Universitas Amikom Purwokerto",
+      "year": "2023"
+    }
+  ],
+  "achievements": [
+    {
+      "name": "1st Place Winner — Web Development",
+      "issuer": "Proxo x Coris International",
+      "date": "Apr 2025",
+      "detail": "Led Proxo Team 2 UBG with Nusantara Universal Education (NUE)."
+    },
+    {
+      "name": "Bootcamp Freelancer: UI/UX Designer",
+      "issuer": "BuildWithAngga",
+      "date": "Apr 2025",
+      "detail": "Completed end-to-end Figma design thinking & client workflows."
+    },
+    {
+      "name": "Red Hat Linux Automation (RH294)",
+      "issuer": "Red Hat",
+      "date": "Mar 2025",
+      "detail": "Enterprise Linux automation with Ansible."
+    },
+    {
+      "name": "Mobile App Design in Figma",
+      "issuer": "Udemy",
+      "date": "Feb 2025",
+      "detail": "From concept to interactive mobile prototype."
+    }
+  ],
+  "certifications": [
+    {
+      "name": "1st Place Winner — Web Development",
+      "issuer": "Proxo x Coris International",
+      "year": "2025"
+    },
+    {
+      "name": "Bootcamp Freelancer: UI/UX Designer",
+      "issuer": "BuildWithAngga",
+      "year": "2025"
+    },
+    {
+      "name": "Red Hat Linux Automation (RH294)",
+      "issuer": "Red Hat",
+      "year": "2025"
+    }
+  ],
+  "projects": [
+    {
+      "name": "null-security",
+      "description": "White-box and black-box web pentesting with LLM triage.",
+      "stack": ["Python", "Security"],
+      "repo": "Bayaniadamsasaki/null-security",
+      "url": ""
+    },
+    {
+      "name": "QuranApp",
+      "description": "Mobile Quran reader with API integration and Bloc/Cubit.",
+      "stack": ["Dart", "Flutter"],
+      "repo": "Bayaniadamsasaki/QuranApp",
+      "url": ""
+    },
+    {
+      "name": "FE-Mobile-Laporan",
+      "description": "Flutter mobile reporting client built with Bloc architecture.",
+      "stack": ["Dart", "Flutter"],
+      "repo": "Bayaniadamsasaki/FE-Mobile-Laporan",
+      "url": ""
+    },
+    {
+      "name": "financial-uas",
+      "description": "Personal financial tracking mobile application in Flutter.",
+      "stack": ["Dart", "Flutter"],
+      "repo": "Bayaniadamsasaki/financial-uas",
+      "url": ""
+    },
+    {
+      "name": "E-commerce",
+      "description": "CRUD product management and admin dashboard interface.",
+      "stack": ["CSS", "Dashboard"],
+      "repo": "Bayaniadamsasaki/E-commerce",
+      "url": ""
+    },
+    {
+      "name": "Portofolio-Tailwind",
+      "description": "Responsive personal portfolio website built with Tailwind CSS.",
+      "stack": ["HTML", "Tailwind"],
+      "repo": "Bayaniadamsasaki/Portofolio-Tailwind",
+      "url": ""
+    }
+  ],
+  "skillicons": {
+    "dev": "js,ts,php,dart,py,react,nextjs,vite,tailwind,flutter,nodejs,express,laravel,mysql,html,css",
+    "tools": "figma,git,github,vscode,androidstudio,postman,npm"
+  },
+  "socials": [
+    {
+      "label": "Website",
+      "url": "https://www.sasaki.codes/",
+      "icon": "website",
+      "handle": "sasaki.codes"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/bayaniadamsasaki",
+      "icon": "linkedin",
+      "handle": "in/bayaniadamsasaki"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Bayaniadamsasaki",
+      "icon": "github",
+      "handle": "@Bayaniadamsasaki"
+    },
+    {
+      "label": "TikTok",
+      "url": "https://www.tiktok.com/@gabrielucianoo",
+      "icon": "tiktok",
+      "handle": "@gabrielucianoo"
+    },
+    {
+      "label": "Discord",
+      "url": "https://discord.com/users/498837078919086090",
+      "icon": "discord",
+      "handle": "gabrieluciano"
+    }
+  ],
+  "email": "bayaniadamsasaki@gmail.com",
+  "website": "https://www.sasaki.codes",
+  "projects_auto": {
+    "enabled": true,
+    "limit": 6,
+    "exclude": ["Bayaniadamsasaki"]
+  },
+  "now": "Building user-centered web & Flutter apps, UI/UX systems, and security tooling.",
+  "linkedin": {
+    "experience": "https://www.linkedin.com/in/bayaniadamsasaki",
+    "certifications": "https://www.linkedin.com/in/bayaniadamsasaki"
+  },
+  "cv": "",
+  "oss": {
+    "exclude": []
+  }
+}
