@@ -1,0 +1,64 @@
+name: Regenerate profile cards
+
+on:
+  schedule:
+    - cron: "47 1 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "profile/**"
+      - ".github/workflows/profile.yml"
+      - "!profile/dist/**"
+      - "!profile/data/stats.json"
+      - "!profile/assets/icons/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-refresh
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: profile/package-lock.json
+
+      - name: Install dependencies
+        working-directory: profile
+        run: npm ci
+
+      - name: Generate cards
+        working-directory: profile
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN || github.token }}
+        run: node src/index.mjs
+
+      - name: Test
+        working-directory: profile
+        run: npm test
+
+      - name: Commit and push if changed
+        run: |
+          git add -A README.md profile/dist profile/data/stats.json profile/assets/icons
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh profile cards"
+          for i in 1 2 3; do
+            git push && exit 0
+            echo "Push failed, rebasing (attempt $i)..."
+            git pull --rebase
+          done
+          git push
