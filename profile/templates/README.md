@@ -4,7 +4,7 @@
 
 <p align="center"><a href="https://github.com/{{handle}}"><img src="https://komarev.com/ghpvc/?username={{handle}}&label=PROFILE%20VIEWS&color=CBF363&labelColor=0B0B0E&style=flat-square" alt="Profile views"></a></p>
 
-<div align="center"><!-- tiles: now --><!-- tiles: stats --><!-- tiles: languages --><!-- tiles: time --><!-- tiles: career --><!-- tiles: more --><!-- tiles: h-projects --><!-- tiles: projects --><!-- tiles: stack --><!-- tiles: h-shipped --><!-- tiles: shipped --><!-- tiles: h-writing --><!-- tiles: writing --><!-- tiles: h-connect --><!-- tiles: socials --></div>
+<div align="center"><!-- tiles: stats --><!-- tiles: languages --><!-- tiles: time --><!-- tiles: career --><!-- tiles: more --><!-- tiles: h-projects --><!-- tiles: projects --><!-- tiles: stack --><!-- tiles: h-shipped --><!-- tiles: shipped --><!-- tiles: h-writing --><!-- tiles: writing --><!-- tiles: h-connect --><!-- tiles: socials --></div>
 
 <details>
 <summary><b>More GitHub stats</b></summary>
