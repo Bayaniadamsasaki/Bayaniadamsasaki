@@ -46,6 +46,6 @@ function draw({ profile, stats }, t) {
   });
 
   b += anim(sq(P, P, 6, h - P * 2, { r: "pill", fill: GROUP.now.shape }), "grow");
-  const decor = deco(shapes.rings(w + 10, -10, 40, GROUP.now.shape, 4, 16, 1.5, 0.5), "spin", 0.3);
+  const decor = deco(shapes.dots(w - 110, 24, 5, 4, 14, GROUP.now.shape, 1.8, 0.3), "fade", 0.3);
   return { w, h, body: b, decor, bg: t.surface, stroke: t.stroke, title: "Now: current focus and latest push" };
 }

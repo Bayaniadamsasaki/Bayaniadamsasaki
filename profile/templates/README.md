@@ -2,14 +2,14 @@
 
 <div align="center"><!-- tiles: hero --></div>
 
-<p align="center"><a href="https://github.com/{{handle}}"><img src="https://komarev.com/ghpvc/?username={{handle}}&label=PROFILE%20VIEWS&color=CDF564&labelColor=121212&style=flat-square" alt="Profile views"></a></p>
+<p align="center"><a href="https://github.com/{{handle}}"><img src="https://komarev.com/ghpvc/?username={{handle}}&label=PROFILE%20VIEWS&color=FF521B&labelColor=0B0B0E&style=flat-square" alt="Profile views"></a></p>
 
-<div align="center"><!-- tiles: stats --><!-- tiles: languages --><!-- tiles: time --><!-- tiles: oss --><!-- tiles: now --><!-- tiles: career --><!-- tiles: more --><!-- tiles: h-projects --><!-- tiles: projects --><!-- tiles: h-shipped --><!-- tiles: shipped --><!-- tiles: h-writing --><!-- tiles: writing --><!-- tiles: stack --><!-- tiles: h-connect --><!-- tiles: socials --></div>
+<div align="center"><!-- tiles: now --><!-- tiles: stats --><!-- tiles: languages --><!-- tiles: time --><!-- tiles: career --><!-- tiles: more --><!-- tiles: h-projects --><!-- tiles: projects --><!-- tiles: stack --><!-- tiles: h-shipped --><!-- tiles: shipped --><!-- tiles: h-writing --><!-- tiles: writing --><!-- tiles: h-connect --><!-- tiles: socials --></div>
 
 <details>
 <summary><b>More GitHub stats</b></summary>
 <br>
-<img src="https://grag.rodriaum.com/graph?username={{handle}}&bg_color=0D1117&color=E6EDF3&line=CDF564&point=CDF564&area=true&hide_border=true" alt="Contribution activity, last 31 days" width="100%">
+<img src="https://grag.rodriaum.com/graph?username={{handle}}&bg_color=0B0B0E&color=F4F1EA&line=FF521B&point=FF521B&area=true&hide_border=true" alt="Contribution activity, last 31 days" width="100%">
 </details>
 
 <div align="center"><!-- tiles: footer --><!-- tiles: cta --></div>

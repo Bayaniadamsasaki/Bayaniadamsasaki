@@ -4,7 +4,7 @@ import { LOUD, PAL, R } from "../render/theme.mjs";
 import { W } from "./kit.mjs";
 
 const C = LOUD.languages;
-const SER = [PAL.lime, PAL.pink, PAL.orange, PAL.teal, PAL.paper, PAL.lavender];
+const SER = [PAL.orange, PAL.cyan, PAL.cobalt, PAL.amber, PAL.emerald, PAL.paper];
 
 export function tiles({ stats, profile }) {
   const langs = stats.languages.filter((l) => l.pct > 0).slice(0, 6);
@@ -12,7 +12,8 @@ export function tiles({ stats, profile }) {
   return [
     {
       key: "languages",
-      slot: "full",
+      slot: "half",
+      group: "languages",
       href: `https://github.com/${profile.handle}?tab=repositories`,
       alt: `Top language: ${langs[0].name}`,
       draw: () => draw(langs),
@@ -21,19 +22,21 @@ export function tiles({ stats, profile }) {
 }
 
 function draw(langs) {
-  const w = W.full;
-  const h = 250;
-  const P = R.pad + 12;
-  let b = anim(label(P, P + 14, "Top languages · across repositories", { fill: C.accent }), "rise");
+  const w = W.half;
+  const h = 400;
+  const P = R.pad + 8;
+  let b = anim(label(P, P + 14, "Top languages · last 12 months", { fill: C.accent }), "rise");
   const top = langs[0];
-  const size = fit(top.name, "display", 96, 470);
-  b += anim(text(P - 4, P + 28 + size * 0.78, top.name, { f: "display", size, fill: C.fg }), "rise");
+  const size = fit(top.name, "display", 72, w - P * 2 - 90);
+  const ty = P + 30 + size * 0.8;
+  b += anim(text(P - 3, ty, top.name, { f: "display", size, fill: C.fg }), "rise");
   const tw = width(top.name, "display", size);
-  b += anim(text(P + tw + 10, P + 28 + size * 0.78, `${top.pct}%`, { f: "display", size: 40, fill: C.accent }), "pop");
+  b += anim(text(P + tw + 10, ty, `${top.pct}%`, { f: "display", size: 32, fill: PAL.orange }), "pop");
 
-  const by = h - 92;
+  // Stacked pill bar
+  const by = ty + 32;
   const bw = w - P * 2;
-  const bh = 22;
+  const bh = 18;
   const cid = id("lb");
   let x = 0;
   let segs = "";
@@ -42,30 +45,41 @@ function draw(langs) {
     segs += delayed(
       `<rect x="${x.toFixed(1)}" y="0" width="${Math.max(sw - 3, 0).toFixed(1)}" height="${bh}" fill="${SER[i]}"/>`,
       "sweep",
-      0.45 + i * 0.12
+      0.45 + i * 0.1
     );
     x += sw;
   });
   b +=
     `<clipPath id="${cid}"><path d="${sq(0, 0, bw, bh, { r: "pill" }).match(/d="([^"]+)"/)[1]}"/></clipPath>` +
-    `<g transform="translate(${P} ${by})">${sq(0, 0, bw, bh, { r: "pill", fill: PAL.paper, opacity: 0.12 })}<g clip-path="url(#${cid})">${segs}</g></g>`;
+    `<g transform="translate(${P} ${by})">${sq(0, 0, bw, bh, { r: "pill", fill: "#232635" })}<g clip-path="url(#${cid})">${segs}</g></g>`;
 
-  let lx = P;
+  // 2x3 clean dark legend tiles
+  const G = 10;
+  const cols = 2;
+  const twTile = (w - R.pad * 2 - G) / cols;
+  const thTile = 54;
+  const gy = by + bh + 28;
   langs.forEach((l, i) => {
-    const nw = width(l.name, "semibold", 14);
-    let c = sq(0, -12, 12, 12, { r: 4, fill: SER[i] });
-    c += text(20, 0, l.name, { f: "semibold", size: 14, fill: C.fg });
-    c += text(20 + nw + 6, 0, `${l.pct}%`, { f: "mono", size: 11.5, fill: C.sub });
-    b += anim(c, "rise", lx, by + bh + 34);
-    lx += 20 + nw + 6 + width(`${l.pct}%`, "mono", 11.5) + 30;
+    const cx = R.pad + (i % cols) * (twTile + G);
+    const cy = gy + Math.floor(i / cols) * (thTile + G);
+    let c = sq(0, 0, twTile, thTile, { fill: "#1C1F2B", stroke: "#2B3042" });
+    c += sq(14, 21, 12, 12, { r: 4, fill: SER[i] });
+    c += text(34, 32, l.name, { f: "semibold", size: 14, fill: C.fg });
+    c += text(twTile - 14, 32, `${l.pct}%`, { f: "mono", size: 12, fill: C.sub, anchor: "end" });
+    b += anim(c, "rise", cx, cy);
   });
 
   const decor =
-    deco(shapes.blob(w - 120, 40, 170, PAL.blue, 0.8), "fade", 0) +
-    deco(shapes.circle(w - 90, 20, 84, PAL.pink), "pop", 0.2, true) +
-    deco(shapes.capsule(w - 215, 100, 130, 40, -24, PAL.lime), "spin", 0.35) +
-    deco(shapes.burst(w - 60, 118, 22, PAL.paper, 6, 5), "spin", 0.5, true) +
-    deco(shapes.dots(w - 340, 30, 6, 3, 14, PAL.paper, 2, 0.4), "fade", 0.4) +
-    shapes.grain(w, h, 0.07);
-  return { w, h, body: b, decor, bg: C.bg, title: `Top languages: ${langs.map((l) => l.name).join(", ")}` };
+    deco(shapes.blob(w - 50, 40, 110, PAL.cobalt, 0.25), "fade", 0) +
+    deco(shapes.dots(w - 110, 26, 5, 3, 12, PAL.cyan, 1.6, 0.3), "fade", 0.25) +
+    shapes.grain(w, h, 0.04);
+  return {
+    w,
+    h,
+    body: b,
+    decor,
+    bg: C.bg,
+    stroke: "#262A3A",
+    title: `Top languages: ${langs.map((l) => l.name).join(", ")}`,
+  };
 }

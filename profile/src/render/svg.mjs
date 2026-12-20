@@ -264,8 +264,9 @@ export async function svgCard(w, h, body, title, { bg, stroke, decor = "", r = R
   const GY = GUTTER_Y;
   const W = w + G * 2;
   const H = h + GY * 2;
-  const fams = [...new Set([...(body + title).matchAll(/font-family="([^"]+)"/g)].map((m) => m[1]))];
-  const textContent = [...body.matchAll(/<text[^>]*>([^<]*)<\/text>/g)]
+  const allMarkup = `${body}${decor}`;
+  const fams = [...new Set([...(allMarkup + title).matchAll(/font-family="([^"]+)"/g)].map((m) => m[1]))];
+  const textContent = [...allMarkup.matchAll(/<text[^>]*>([^<]*)<\/text>/g)]
     .map((m) => m[1])
     .join("")
     .replace(/&lt;/g, "<")

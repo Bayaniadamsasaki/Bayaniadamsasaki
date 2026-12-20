@@ -43,7 +43,7 @@ function draw(stats) {
   b += anim(
     ring(rcx, rcy, ringR, act.activeDays / 365, {
       color: C.fg,
-      track: "#A9C94E",
+      track: "#C93D10",
       sw: 10,
       delay: 0.45,
     }) +
@@ -119,9 +119,9 @@ function draw(stats) {
   }
 
   const decor =
-    deco(shapes.blob(w - 30, h - 60, 110, "#FFFFFF", 0.55), "fade", 0) +
-    deco(shapes.squiggle(w - 170, 28, 150, 7, PAL.ink, 5, 3, 0.16), "fade", 0.3) +
-    shapes.grain(w, h, 0.06);
+    deco(shapes.blob(w - 30, h - 60, 110, "#FFFFFF", 0.45), "fade", 0) +
+    deco(shapes.dots(w - 148, 28, 7, 3, 14, PAL.ink, 1.8, 0.22), "fade", 0.25) +
+    shapes.grain(w, h, 0.05);
 
   return { w, h, body: b, decor, bg: C.bg, title: `${act.longestStreak}-day longest streak. ${stats.persona.label}.` };
 }

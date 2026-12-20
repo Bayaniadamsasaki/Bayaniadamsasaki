@@ -3,7 +3,6 @@ import { text, label, anim, sq, shapes, deco, fmt } from "../render/svg.mjs";
 import { truncate, width, wrap } from "../render/fonts.mjs";
 import { GROUP, accentText, CYCLE, PAL, R } from "../render/theme.mjs";
 import { W, arrow, star, icon, fmtDate } from "./kit.mjs";
-import { capCertifications } from "../stats/derive.mjs";
 
 const SOCIAL = JSON.parse(readFileSync(new URL("../../assets/icons/socials.json", import.meta.url), "utf8"));
 const slug = (s) =>
@@ -19,7 +18,7 @@ export function posts({ profile, stats }) {
   return (live || profile.blog_posts || []).slice(0, 4);
 }
 
-export function header(key, title, note, group, href) {
+export function header(key, title, note, group, href, indexLabel = "") {
   return {
     key: `h-${key}`,
     slot: "full",
@@ -28,55 +27,72 @@ export function header(key, title, note, group, href) {
     header: true,
     draw: (t) => {
       const w = W.full;
-      const h = 84;
+      const h = 76;
       const P = R.pad + 12;
-      let b = anim(text(P + 30, 52, title, { f: "display", size: 30, fill: t.text }), "rise");
-      if (note) b += anim(text(w - P, 50, note, { f: "mono", size: 11.5, fill: t.faint, anchor: "end" }), "fade");
-      b += anim(shapes.sparkle(P + 10, 42, 11, GROUP[group].shape), "spin");
+      const acc = accentText(group, t);
+      let b = anim(sq(P, 22, 6, 32, { r: "pill", fill: GROUP[group].shape }), "grow");
+      let x = P + 18;
+      if (indexLabel) {
+        b += anim(label(x, 43, indexLabel, { fill: acc, size: 12 }), "fade");
+        x += width(indexLabel, "mono", 12) + 14;
+      }
+      b += anim(text(x, 47, title, { f: "display", size: 28, fill: t.text }), "rise");
+      if (note) b += anim(text(w - P, 45, note, { f: "mono", size: 11.5, fill: t.faint, anchor: "end" }), "fade");
       return { w, h, body: b, bg: t.surface, stroke: t.stroke, title };
     },
   };
 }
 
+// Sleek dark-surface project tile with top accent bar and subtle numeric watermark
 function projectTile(p, i, live, t) {
   const w = W.third;
-  const h = 236;
+  const h = 216;
   const P = R.pad;
   const color = CYCLE[i % CYCLE.length];
-  const darkInk = [PAL.lime, PAL.pink, PAL.orange, PAL.teal].includes(color);
-  let b = anim(sq(10, 10, w - 20, 92, { r: R.card - 10, fill: color }), "fade");
-  const bigInitial = p.name.replace(/[^A-Za-z0-9]/g, "")[0]?.toUpperCase() || "#";
-  const deco_ = [
-    shapes.circle(w - 40, 30, 46, PAL.paper, 0.22),
-    shapes.rings(w - 30, 100, 30, darkInk ? PAL.ink : PAL.paper, 3, 12, 1.4, 0.3),
-    shapes.squiggle(w - 140, 82, 110, 6, darkInk ? PAL.ink : PAL.paper, 4, 3, 0.35),
-    shapes.dots(w - 120, 28, 6, 3, 12, darkInk ? PAL.ink : PAL.paper, 1.8, 0.35),
-  ][i % 4];
-  b += `<g clip-path="url(#band${i})"><clipPath id="band${i}"><path d="${sq(10, 10, w - 20, 92, { r: R.card - 10 }).match(/d="([^"]+)"/)[1]}"/></clipPath>${deco(deco_, "pop", 0.2)}</g>`;
-  b += anim(text(28, 88, bigInitial, { f: "display", size: 64, fill: darkInk ? PAL.ink : PAL.paper }), "rise");
-  b += anim(arrow(w - 10 - 14 - 28, 24, { fill: darkInk ? PAL.ink : PAL.paper, color: darkInk ? color : PAL.ink }), "pop");
+  const num = String(i + 1).padStart(2, "0");
 
-  b += anim(text(P + 2, 136, truncate(p.name, "display", 20, w - P * 2), { f: "display", size: 20, fill: t.text }), "rise");
-  wrap(p.description, "regular", 12.5, w - P * 2 - 4, 2).forEach(
-    (l, j) => (b += anim(text(P + 2, 160 + j * 18, l, { size: 12.5, fill: t.muted }), "rise"))
+  // Subtle top accent strip inside card padding
+  let b = anim(sq(P, P, w - P * 2, 6, { r: "pill", fill: color }), "sweep");
+
+  // Top-left stack tag + top-right watermark number & arrow capsule
+  const lang = live?.language || p.stack?.[0] || "Project";
+  const stackTag = sq(P, P + 18, width(lang, "mono", 10.5) + 20, 24, {
+    r: "pill",
+    fill: t.tile,
+    stroke: t.stroke,
+  });
+  b += anim(
+    stackTag + text(P + 10, P + 34, lang, { f: "mono", size: 10.5, fill: color }),
+    "fade"
+  );
+  b += anim(text(w - P - 36, P + 36, num, { f: "mono", size: 12, fill: t.faint, anchor: "end" }), "fade");
+  b += anim(arrow(w - P - 28, P + 16, { fill: t.tile, color: t.text, s: 28 }), "pop");
+
+  // Title & description
+  b += anim(
+    text(P, P + 72, truncate(p.name, "display", 21, w - P * 2), { f: "display", size: 21, fill: t.text }),
+    "rise"
+  );
+  wrap(p.description, "regular", 13, w - P * 2 - 4, 2).forEach(
+    (l, j) => (b += anim(text(P, P + 98 + j * 19, l, { size: 13, fill: t.muted }), "rise"))
   );
 
-  let mx = P + 2;
+  // Footer metadata
+  let mx = P;
   const my = h - P - 2;
   let meta = "";
   if (live?.stars > 0) {
-    meta += star(mx, my - 10, t.muted);
-    meta += text(mx + 15, my, fmt(live.stars), { f: "mono", size: 10.5, fill: t.muted });
-    mx += 15 + width(fmt(live.stars), "mono", 10.5) + 12;
+    meta += star(mx, my - 10, PAL.amber);
+    meta += text(mx + 15, my, fmt(live.stars), { f: "mono", size: 11, fill: t.text });
+    mx += 15 + width(fmt(live.stars), "mono", 11) + 12;
   }
-  const lang = live?.language || p.stack?.[0];
-  if (lang) {
-    meta += text(mx, my, lang, { f: "mono", size: 10.5, fill: t.faint });
-    mx += width(lang, "mono", 10.5) + 12;
+  const secondary = p.stack?.[1];
+  if (secondary) {
+    meta += text(mx, my, secondary, { f: "mono", size: 10.5, fill: t.faint });
   }
   if (p.url) {
     meta +=
-      sq(w - P - 46, my - 13, 46, 18, { r: "pill", fill: GROUP.projects.shape }) +
+      sq(w - P - 46, my - 13, 46, 18, { r: "pill", fill: color }) +
       label(w - P - 23, my - 0.5, "Live", { fill: PAL.ink, size: 9, anchor: "middle" });
   }
   b += anim(meta, "fade");
@@ -131,30 +147,31 @@ function postTile(p, i, t) {
       "fade"
     );
   }
-  const decor = deco(shapes.wedge(w, h, 56, GROUP.writing.shape, 180, 270), "drift", 0.3);
+  const decor = deco(shapes.dots(w - 92, h - 52, 5, 3, 12, GROUP.writing.shape, 1.8, 0.35), "fade", 0.3);
   return { w, h, body: b, decor, bg: t.surface, stroke: t.stroke, title: p.title };
 }
 
-function socialTile(s, slot, t) {
+function socialTile(s, slot, idx, t) {
   const w = W[slot];
   const h = 72;
   const D = 40;
   const I = (h - D) / 2;
   const d = SOCIAL[s.icon];
+  const glyphColor = CYCLE[idx % CYCLE.length];
   let b = anim(
-    sq(I, I, D, D, { r: D / 2, fill: t.text }) + (d ? icon(d, I + 8, I + 8, 24, t.surface) : ""),
+    sq(I, I, D, D, { r: 12, fill: t.tile, stroke: t.stroke }) + (d ? icon(d, I + 8, I + 8, 24, glyphColor) : ""),
     "pop"
   );
-  b += anim(text(I + D + 12, h / 2 - 2, s.label, { f: "display", size: 16, fill: t.text }), "rise");
+  b += anim(text(I + D + 14, h / 2 - 2, s.label, { f: "display", size: 16, fill: t.text }), "rise");
   b += anim(
-    text(I + D + 12, h / 2 + 14, truncate(s.handle || host(s.url), "mono", 10, w - I * 2 - D - 16), {
+    text(I + D + 14, h / 2 + 14, truncate(s.handle || host(s.url), "mono", 10, w - I * 2 - D - 18), {
       f: "mono",
       size: 10,
       fill: t.faint,
     }),
     "fade"
   );
-  return { w, h, body: b, bg: t.surface, stroke: t.stroke, r: h / 2, title: s.label };
+  return { w, h, body: b, bg: t.surface, stroke: t.stroke, r: 22, title: s.label };
 }
 
 export function morePill(key, str, href, slot = "half", group = "more") {
@@ -182,7 +199,9 @@ export function tiles(ctx) {
   const out = [];
 
   const projects = profile.projects.slice(0, 9);
-  out.push(header("projects", "Featured projects", `${projects.length} picks · click a card to open it`, "projects"));
+  out.push(
+    header("projects", "Featured projects", `${projects.length} selected builds`, "projects", null, "01")
+  );
   projects.forEach((p, i) => {
     const live = p.repo ? stats.projects?.[p.repo] : null;
     out.push({
@@ -203,7 +222,8 @@ export function tiles(ctx) {
         "Recently shipped",
         "latest pushes · public repos",
         "shipped",
-        `https://github.com/${profile.handle}?tab=repositories&sort=updated`
+        `https://github.com/${profile.handle}?tab=repositories&sort=updated`,
+        "02"
       )
     );
     repos.forEach((r, i) =>
@@ -221,7 +241,7 @@ export function tiles(ctx) {
   const list = posts(ctx);
   if (list.length) {
     const blog = profile.blog?.url || `${profile.website}/blog`;
-    out.push(header("writing", "Latest writing", host(blog), "writing", blog));
+    out.push(header("writing", "Latest writing", host(blog), "writing", blog, "03"));
     list.forEach((p, i) =>
       out.push({
         key: `post-${slug(p.title)}`,
@@ -255,20 +275,20 @@ export function tiles(ctx) {
     )
   );
 
-  out.push(header("connect", "Connect", "say hi anywhere", "connect"));
+  out.push(header("connect", "Connect", "let's talk", "connect", null, repos.length ? "03" : "02"));
   const allSocials = [
     ...profile.socials,
     { label: "Email", icon: "email", handle: profile.email, url: `mailto:${profile.email}` },
   ];
   const socialSlot = allSocials.length % 4 === 0 ? "quarter" : "third";
-  allSocials.forEach((s) =>
+  allSocials.forEach((s, idx) =>
     out.push({
       key: `social-${s.icon}`,
       slot: socialSlot,
       group: "socials",
       href: s.url,
       alt: s.label,
-      draw: (t) => socialTile(s, socialSlot, t),
+      draw: (t) => socialTile(s, socialSlot, idx, t),
     })
   );
 

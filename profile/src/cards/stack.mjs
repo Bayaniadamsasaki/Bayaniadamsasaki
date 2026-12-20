@@ -64,8 +64,6 @@ function draw(groups, icons, t) {
     y += Math.ceil(ids.length / perRow) * (S + G) + 14;
   }
   const h = y + P - 14 - 10;
-  const decor =
-    deco(shapes.circle(w - 20, h + 10, 90, GROUP.stack.shape, 0.9), "pop", 0.3) +
-    deco(shapes.rings(w - 20, h + 10, 104, GROUP.stack.shape, 3, 14, 1.4, 0.45), "spin", 0.45);
+  const decor = deco(shapes.dots(w - 130, h - 66, 6, 3, 14, GROUP.stack.shape, 1.8, 0.35), "fade", 0.35);
   return { w, h, body: b, decor, bg: t.surface, stroke: t.stroke, title: "Tech stack" };
 }
