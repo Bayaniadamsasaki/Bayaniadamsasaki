@@ -26,7 +26,7 @@ function draw(yr) {
   const best = yr.reduce((a, b) => (b.count > a.count ? b : a));
   const first = yr.find((y) => y.count >= 20);
   const growth = first && first !== best && first.count > 0 ? Math.round(best.count / first.count) : null;
-  let b = anim(label(P, P + 14, `Contributions per year · since ${yr[0].year}`, { fill: C.accent }), "rise");
+  let b = anim(label(P, P + 14, `Contributions per year · since ${yr[0].year}`, { fill: C.sub }), "rise");
 
   const numY = P + 30 + 78;
   b += anim(rollNumber(P - 4, numY, String(best.year), { size: 88, fill: C.fg, delay: 0.25 }), "rise");
@@ -50,14 +50,14 @@ function draw(yr) {
     d += `C${mx.toFixed(1)} ${y0.toFixed(1)} ${mx.toFixed(1)} ${y1.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
   }
   const gid = id("ar");
-  b += `<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${PAL.lime}" stop-opacity=".42"/><stop offset="1" stop-color="${PAL.lime}" stop-opacity="0"/></linearGradient>`;
+  b += `<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${PAL.ink}" stop-opacity=".32"/><stop offset="1" stop-color="${PAL.ink}" stop-opacity="0"/></linearGradient>`;
   b += `<g class="fade" style="animation-delay:1.1s"><path d="${d}L${(cx0 + cw).toFixed(1)} ${top + ch}L${cx0} ${top + ch}Z" fill="url(#${gid})"/></g>`;
-  b += `<path d="${d}" fill="none" stroke="${PAL.lime}" stroke-width="3.5" stroke-linecap="round"${drawAttrs(0.45)}/>`;
-  b += `<line x1="${cx0}" y1="${top + ch}" x2="${cx0 + cw}" y2="${top + ch}" stroke="${PAL.paper}" stroke-opacity=".14"/>`;
+  b += `<path d="${d}" fill="none" stroke="${PAL.ink}" stroke-width="3.5" stroke-linecap="round"${drawAttrs(0.45)}/>`;
+  b += `<line x1="${cx0}" y1="${top + ch}" x2="${cx0 + cw}" y2="${top + ch}" stroke="${PAL.ink}" stroke-opacity=".2"/>`;
 
   pts.forEach(([x, y], i) => {
     const isBest = yr[i] === best;
-    b += `<g class="pop" style="animation-delay:${(0.5 + (i / (pts.length - 1)) * 0.9).toFixed(2)}s"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isBest ? 7 : 4.5}" fill="${isBest ? PAL.cyan : PAL.lime}" stroke="${C.bg}" stroke-width="2"/></g>`;
+    b += `<g class="pop" style="animation-delay:${(0.5 + (i / (pts.length - 1)) * 0.9).toFixed(2)}s"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isBest ? 7 : 4.5}" fill="${isBest ? PAL.cobalt : PAL.ink}" stroke="${C.bg}" stroke-width="2"/></g>`;
     b += text(x, top + ch + 22, `’${String(yr[i].year).slice(2)}`, {
       f: "mono",
       size: 10.5,
@@ -67,16 +67,16 @@ function draw(yr) {
   });
 
   const decor =
-    deco(shapes.blob(w - 40, 50, 110, PAL.lime, 0.2), "fade", 0) +
-    deco(shapes.dots(w - 110, 26, 5, 3, 12, PAL.lime, 1.6, 0.3), "fade", 0.25) +
-    shapes.grain(w, h, 0.04);
+    deco(shapes.blob(w - 40, 50, 120, PAL.lime, 0.55), "fade", 0) +
+    deco(shapes.sparkle(w - 52, 54, 24, PAL.cobalt), "spin", 0.3, true) +
+    deco(shapes.dots(w - 140, 28, 5, 3, 12, PAL.ink, 1.8, 0.28), "fade", 0.25) +
+    shapes.grain(w, h, 0.06);
   return {
     w,
     h,
     body: b,
     decor,
     bg: C.bg,
-    stroke: "#282433",
     title: `Contributions per year since ${yr[0].year}, best year ${best.year} with ${fmt(best.count)}`,
   };
 }

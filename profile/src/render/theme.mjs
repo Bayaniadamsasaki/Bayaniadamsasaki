@@ -1,4 +1,4 @@
-// Design tokens: Dark Studio — Carbon ink, Warm Chalk, #CBF363 Lime, Cobalt, and Cyan.
+// Design tokens: Full Apple Music Replay x Spotify Wrapped colorful cards on GitHub Dark Mode.
 
 export const R = { card: 36, pad: 20, tile: 16, inset: 10, chip: 6, cell: 2 };
 R.tile = R.card - R.pad;
@@ -10,24 +10,48 @@ export const ROW = 900;
 
 export const PAL = {
   ink: "#0B0B0E",
-  paper: "#F4F1EA",
+  paper: "#F6F5FA",
   lime: "#CBF363",
   cobalt: "#2952FF",
+  violet: "#6D28D9",
+  indigo: "#3730A3",
+  deepIndigo: "#1E1B4B",
   cyan: "#22D3EE",
-  amber: "#F59E0B",
+  sky: "#38BDF8",
+  teal: "#2DD4BF",
+  mint: "#6EE7B7",
+  coral: "#FB7185",
+  tangerine: "#FF6B3D",
+  amber: "#FBBF24",
+  lavender: "#C4B5FD",
+  pink: "#F472B6",
+  rose: "#F9A8D4",
   emerald: "#10B981",
-  slate: "#1D1D24",
+  slate: "#2A275C",
 };
 
 export const LOUD = {
-  hero: { bg: PAL.ink, fg: PAL.paper, sub: "#B8B5C0", accent: PAL.lime },
+  hero: { bg: PAL.deepIndigo, fg: PAL.paper, sub: "#DDD6FE", accent: PAL.lime },
   stats: { bg: PAL.cobalt, fg: PAL.paper, sub: "#DBE4FF", accent: PAL.lime },
   activity: { bg: PAL.lime, fg: PAL.ink, sub: "#2B3A0B", accent: PAL.cobalt },
-  languages: { bg: "#14161F", fg: PAL.paper, sub: "#9CA3AF", accent: PAL.lime },
+  languages: { bg: PAL.violet, fg: PAL.paper, sub: "#EDE9FE", accent: PAL.lime },
   wakatime: { bg: PAL.amber, fg: PAL.ink, sub: "#451A03", accent: PAL.paper },
-  history: { bg: "#16141C", fg: PAL.paper, sub: "#A1A1AA", accent: PAL.lime },
-  footer: { bg: PAL.ink, fg: PAL.paper, sub: "#B8B5C0", accent: PAL.lime },
+  history: { bg: PAL.teal, fg: PAL.ink, sub: "#083344", accent: PAL.cobalt },
+  experience: { bg: PAL.tangerine, fg: PAL.ink, sub: "#3D1304", accent: PAL.ink },
+  education: { bg: PAL.sky, fg: PAL.ink, sub: "#082F49", accent: PAL.cobalt },
+  stack: { bg: PAL.indigo, fg: PAL.paper, sub: "#C7D2FE", accent: PAL.lime },
+  footer: { bg: PAL.deepIndigo, fg: PAL.paper, sub: "#DDD6FE", accent: PAL.lime },
 };
+
+// Wrapped card themes for item grids (bg, foreground text, muted subtext, inner tile fill/opacity, accent)
+export const WRAPPED_CARDS = [
+  { bg: PAL.lime, fg: PAL.ink, sub: "#2B3A0B", tile: PAL.ink, tileOp: 0.09, band: PAL.ink, bandFg: PAL.lime, accent: PAL.cobalt },
+  { bg: PAL.cobalt, fg: PAL.paper, sub: "#DBE4FF", tile: PAL.paper, tileOp: 0.14, band: PAL.ink, bandFg: PAL.lime, accent: PAL.lime },
+  { bg: PAL.teal, fg: PAL.ink, sub: "#083344", tile: PAL.ink, tileOp: 0.09, band: PAL.ink, bandFg: PAL.teal, accent: PAL.cobalt },
+  { bg: PAL.coral, fg: PAL.ink, sub: "#4C0519", tile: PAL.ink, tileOp: 0.09, band: PAL.ink, bandFg: PAL.coral, accent: PAL.ink },
+  { bg: PAL.violet, fg: PAL.paper, sub: "#EDE9FE", tile: PAL.paper, tileOp: 0.14, band: PAL.ink, bandFg: PAL.lime, accent: PAL.lime },
+  { bg: PAL.amber, fg: PAL.ink, sub: "#451A03", tile: PAL.ink, tileOp: 0.09, band: PAL.ink, bandFg: PAL.amber, accent: PAL.cobalt },
+];
 
 export const THEMES = {
   light: {
@@ -42,27 +66,26 @@ export const THEMES = {
   },
   dark: {
     name: "dark",
-    surface: "#131318",
-    stroke: "#262630",
-    tile: "#1B1B22",
+    surface: "#1E1B4B",
+    stroke: "#3730A3",
+    tile: "#2E296E",
     text: PAL.paper,
-    muted: "#A4A2B0",
-    faint: "#716F7E",
-    track: "#262632",
+    muted: "#DDD6FE",
+    faint: "#A5B4FC",
+    track: "#312E81",
   },
 };
 
 export const GROUP = {
-  experience: { shape: PAL.lime, light: "#4D7C0F", dark: PAL.lime },
-  education: { shape: PAL.cyan, light: "#0E7490", dark: PAL.cyan },
+  experience: { shape: PAL.tangerine, light: "#C2410C", dark: PAL.tangerine },
+  education: { shape: PAL.sky, light: "#0284C7", dark: PAL.sky },
   stack: { shape: PAL.lime, light: "#4D7C0F", dark: PAL.lime },
-  projects: { shape: PAL.lime, light: "#4D7C0F", dark: PAL.lime },
-  shipped: { shape: PAL.emerald, light: "#047857", dark: PAL.emerald },
-  writing: { shape: PAL.cobalt, light: PAL.cobalt, dark: PAL.cyan },
-  connect: { shape: PAL.lime, light: "#4D7C0F", dark: PAL.lime },
-  now: { shape: PAL.lime, light: "#4D7C0F", dark: PAL.lime },
-  more: { shape: PAL.cyan, light: PAL.cobalt, dark: PAL.cyan },
+  projects: { shape: PAL.lavender, light: PAL.violet, dark: PAL.lavender },
+  shipped: { shape: PAL.mint, light: "#047857", dark: PAL.mint },
+  writing: { shape: PAL.coral, light: "#BE123C", dark: PAL.coral },
+  connect: { shape: PAL.rose, light: "#BE185D", dark: PAL.rose },
+  more: { shape: PAL.lime, light: PAL.cobalt, dark: PAL.lime },
 };
 export const accentText = (group, t) => GROUP[group][t.name];
 
-export const CYCLE = [PAL.lime, PAL.cyan, PAL.cobalt, PAL.emerald, PAL.amber, "#FB7185"];
+export const CYCLE = [PAL.lime, PAL.cobalt, PAL.teal, PAL.coral, PAL.violet, PAL.amber];

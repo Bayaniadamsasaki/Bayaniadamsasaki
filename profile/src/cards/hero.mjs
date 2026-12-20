@@ -1,4 +1,4 @@
-import { text, label, anim, sq, pill, shapes, deco, id, delayed } from "../render/svg.mjs";
+import { text, label, anim, sq, pill, shapes, deco, id } from "../render/svg.mjs";
 import { width, fit, truncate } from "../render/fonts.mjs";
 import { LOUD, PAL } from "../render/theme.mjs";
 import { W } from "./kit.mjs";
@@ -67,9 +67,8 @@ function draw(profile) {
       h: 30,
       upper: false,
       padX: 14,
-      fill: PAL.slate,
-      color: C.fg,
-      stroke: "#2F2F3B",
+      fill: PAL.paper,
+      color: PAL.deepIndigo,
     });
     if (px + p.w > w - P - 310) break;
     b += anim(p.markup, "rise", px, y);
@@ -87,80 +86,74 @@ function draw(profile) {
     x += width(it, "mono", 12) + 6;
   });
 
-  // Top-right availability pill
+  // Top-right availability pill in Acid Lime
   const av = pill(0, 0, profile.availability, {
     size: 10.5,
     h: 28,
-    fill: PAL.slate,
-    color: PAL.paper,
-    stroke: "#2E2E3A",
+    fill: PAL.lime,
+    color: PAL.ink,
     padX: 14,
   });
   const avW = av.w + 14;
   const avMarkup =
-    sq(0, 0, avW, 28, { r: "pill", fill: PAL.slate, stroke: "#2E2E3A" }) +
-    `<circle cx="16" cy="14" r="4" fill="${PAL.emerald}"/><circle class="pulse" style="animation-delay:1.2s" cx="16" cy="14" r="4" fill="${PAL.emerald}"/>` +
-    label(28, 18, profile.availability, { fill: PAL.paper, size: 10.5 });
+    sq(0, 0, avW, 28, { r: "pill", fill: PAL.lime }) +
+    `<circle cx="16" cy="14" r="4" fill="${PAL.ink}"/><circle class="pulse" style="animation-delay:1.2s" cx="16" cy="14" r="4" fill="${PAL.ink}"/>` +
+    label(28, 18, profile.availability, { fill: PAL.ink, size: 10.5 });
   b += anim(avMarkup, "pop", w - P - avW, P - 4, 0.3);
 
-  // Right-side layered UI / Code Studio card composition
   const gx = w - 296;
   const gy = 104;
+  const heroBgGrad = id("hbg");
   const gradA = id("hgA");
   const gradB = id("hgB");
 
   const backCard =
     `<g transform="rotate(6 ${gx + 135} ${gy + 125})">` +
-    sq(gx + 18, gy + 12, 232, 232, { r: 24, fill: "#131520", stroke: "#282C3F", sw: 1.5 }) +
-    sq(gx + 36, gy + 32, 86, 18, { r: "pill", fill: "#1E2233" }) +
+    sq(gx + 18, gy + 12, 232, 232, { r: 24, fill: "#282366", stroke: "#4F46E5", sw: 1.5 }) +
+    sq(gx + 36, gy + 32, 86, 18, { r: "pill", fill: "#3B3488" }) +
     `<path d="M${gx + 42} ${gy + 206} C${gx + 76} ${gy + 182}, ${gx + 104} ${gy + 216}, ${gx + 140} ${gy + 174} S${gx + 196} ${gy + 186}, ${gx + 226} ${gy + 150}" fill="none" stroke="${PAL.cyan}" stroke-width="2.5" stroke-linecap="round"/>` +
     `</g>`;
 
   const frontCard =
     `<g transform="rotate(-4 ${gx + 120} ${gy + 130})">` +
-    sq(gx, gy + 24, 248, 224, { r: 24, fill: "#161722", stroke: "#323447", sw: 1.5 }) +
-    // Top window dots + mono tag
+    sq(gx, gy + 24, 248, 224, { r: 24, fill: "#241E5A", stroke: "#6366F1", sw: 1.5 }) +
     `<circle cx="${gx + 22}" cy="${gy + 46}" r="3.5" fill="${PAL.lime}"/>` +
     `<circle cx="${gx + 34}" cy="${gy + 46}" r="3.5" fill="${PAL.cyan}"/>` +
-    `<circle cx="${gx + 46}" cy="${gy + 46}" r="3.5" fill="${PAL.cobalt}"/>` +
-    sq(gx + 162, gy + 36, 68, 20, { r: "pill", fill: "#232536", stroke: "#383A52" }) +
+    `<circle cx="${gx + 46}" cy="${gy + 46}" r="3.5" fill="${PAL.coral}"/>` +
+    sq(gx + 162, gy + 36, 68, 20, { r: "pill", fill: PAL.paper, opacity: 0.14 }) +
     label(gx + 196, gy + 50, "UI × CODE", { fill: PAL.paper, size: 8.5, anchor: "middle" }) +
-    // Featured gradient emblem tile
     sq(gx + 18, gy + 70, 96, 96, { r: 18, fill: `url(#${gradA})` }) +
-    // Clean vector < /> icon inside emblem
     `<path d="M${gx + 50} ${gy + 108} L${gx + 38} ${gy + 118} L${gx + 50} ${gy + 128} M${gx + 82} ${gy + 108} L${gx + 94} ${gy + 118} L${gx + 82} ${gy + 128} M${gx + 70} ${gy + 104} L${gx + 62} ${gy + 132}" fill="none" stroke="${PAL.ink}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>` +
-    // Right-side design-system bars & color tokens
-    sq(gx + 128, gy + 72, 102, 12, { r: "pill", fill: "#252738" }) +
+    sq(gx + 128, gy + 72, 102, 12, { r: "pill", fill: PAL.paper, opacity: 0.15 }) +
     sq(gx + 128, gy + 72, 74, 12, { r: "pill", fill: PAL.lime }) +
-    sq(gx + 128, gy + 94, 102, 12, { r: "pill", fill: "#252738" }) +
-    sq(gx + 128, gy + 94, 88, 12, { r: "pill", fill: PAL.cobalt }) +
-    sq(gx + 128, gy + 116, 102, 12, { r: "pill", fill: "#252738" }) +
-    sq(gx + 128, gy + 116, 56, 12, { r: "pill", fill: PAL.cyan }) +
-    // Mini palette swatches
+    sq(gx + 128, gy + 94, 102, 12, { r: "pill", fill: PAL.paper, opacity: 0.15 }) +
+    sq(gx + 128, gy + 94, 88, 12, { r: "pill", fill: PAL.cyan }) +
+    sq(gx + 128, gy + 116, 102, 12, { r: "pill", fill: PAL.paper, opacity: 0.15 }) +
+    sq(gx + 128, gy + 116, 56, 12, { r: "pill", fill: PAL.coral }) +
     sq(gx + 128, gy + 142, 20, 20, { r: 6, fill: PAL.lime }) +
     sq(gx + 154, gy + 142, 20, 20, { r: 6, fill: PAL.cobalt }) +
     sq(gx + 180, gy + 142, 20, 20, { r: 6, fill: PAL.cyan }) +
-    sq(gx + 206, gy + 142, 20, 20, { r: 6, fill: PAL.paper }) +
-    // Bottom code/component strip
-    sq(gx + 18, gy + 180, 212, 48, { r: 14, fill: `url(#${gradB})`, stroke: "#2D3044" }) +
+    sq(gx + 206, gy + 142, 20, 20, { r: 6, fill: PAL.coral }) +
+    sq(gx + 18, gy + 180, 212, 48, { r: 14, fill: `url(#${gradB})`, stroke: "#5B559B" }) +
     label(gx + 34, gy + 201, "DESIGN SYSTEM", { fill: PAL.lime, size: 9 }) +
     text(gx + 34, gy + 217, "React · Next.js · Flutter", { f: "mono", size: 10.5, fill: C.sub }) +
     `</g>`;
 
   const defs =
-    `<linearGradient id="${gradA}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${PAL.lime}"/><stop offset="100%" stop-color="${PAL.emerald}"/></linearGradient>` +
-    `<linearGradient id="${gradB}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1B1D2C"/><stop offset="100%" stop-color="#141622"/></linearGradient>`;
+    `<linearGradient id="${heroBgGrad}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E1B4B"/><stop offset="52%" stop-color="#312E81"/><stop offset="100%" stop-color="#5B21B6"/></linearGradient>` +
+    `<linearGradient id="${gradA}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${PAL.lime}"/><stop offset="100%" stop-color="${PAL.teal}"/></linearGradient>` +
+    `<linearGradient id="${gradB}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2D266F"/><stop offset="100%" stop-color="#1F1A52"/></linearGradient>`;
 
   const decor =
     defs +
-    deco(shapes.blob(gx + 130, gy + 120, 155, PAL.cobalt, 0.34), "fade", 0) +
-    deco(shapes.blob(gx + 60, gy + 210, 115, PAL.lime, 0.24), "fade", 0.15) +
-    deco(shapes.dots(gx - 24, gy - 8, 9, 8, 22, PAL.paper, 1.5, 0.14), "fade", 0.15) +
+    deco(shapes.blob(gx + 130, gy + 110, 175, PAL.cobalt, 0.5), "fade", 0) +
+    deco(shapes.blob(gx + 170, gy + 230, 120, PAL.lime, 0.35), "fade", 0.2) +
+    deco(shapes.dots(gx - 24, gy - 8, 9, 8, 22, PAL.paper, 1.5, 0.2), "fade", 0.15) +
     deco(backCard, "drift", 0.2) +
     deco(frontCard, "pop", 0.3, true) +
     deco(shapes.sparkle(gx - 12, gy + 30, 14, PAL.lime), "spin", 0.55, true) +
     deco(shapes.sparkle(gx + 244, gy + 252, 11, PAL.cyan), "spin", 0.65) +
     shapes.grain(w, h, 0.05);
 
-  return { w, h, body: b, decor, bg: C.bg, stroke: "#22222A", title: `${profile.name}, ${profile.headline}` };
+  return { w, h, body: b, decor, bg: `url(#${heroBgGrad})`, title: `${profile.name}, ${profile.headline}` };
 }
