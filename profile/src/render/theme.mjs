@@ -1,4 +1,4 @@
-// Design tokens: Swiss Studio Dark — Carbon ink, Warm Chalk, Signal Orange, Cobalt, and Cyan.
+// Design tokens: Dark Studio — Carbon ink, Warm Chalk, #CBF363 Lime, Cobalt, and Cyan.
 
 export const R = { card: 36, pad: 20, tile: 16, inset: 10, chip: 6, cell: 2 };
 R.tile = R.card - R.pad;
@@ -11,7 +11,7 @@ export const ROW = 900;
 export const PAL = {
   ink: "#0B0B0E",
   paper: "#F4F1EA",
-  orange: "#FF521B",
+  lime: "#CBF363",
   cobalt: "#2952FF",
   cyan: "#22D3EE",
   amber: "#F59E0B",
@@ -20,14 +20,13 @@ export const PAL = {
 };
 
 export const LOUD = {
-  hero: { bg: PAL.ink, fg: PAL.paper, sub: "#B8B5C0", accent: PAL.orange },
-  stats: { bg: PAL.cobalt, fg: PAL.paper, sub: "#DBE4FF", accent: PAL.amber },
-  activity: { bg: PAL.orange, fg: PAL.ink, sub: "#3F1204", accent: PAL.paper },
-  languages: { bg: "#14161F", fg: PAL.paper, sub: "#9CA3AF", accent: PAL.cyan },
+  hero: { bg: PAL.ink, fg: PAL.paper, sub: "#B8B5C0", accent: PAL.lime },
+  stats: { bg: PAL.cobalt, fg: PAL.paper, sub: "#DBE4FF", accent: PAL.lime },
+  activity: { bg: PAL.lime, fg: PAL.ink, sub: "#2B3A0B", accent: PAL.cobalt },
+  languages: { bg: "#14161F", fg: PAL.paper, sub: "#9CA3AF", accent: PAL.lime },
   wakatime: { bg: PAL.amber, fg: PAL.ink, sub: "#451A03", accent: PAL.paper },
-  history: { bg: "#16141C", fg: PAL.paper, sub: "#A1A1AA", accent: PAL.orange },
-  oss: { bg: PAL.cyan, fg: PAL.ink, sub: "#083344", accent: PAL.cobalt },
-  footer: { bg: PAL.ink, fg: PAL.paper, sub: "#B8B5C0", accent: PAL.orange },
+  history: { bg: "#16141C", fg: PAL.paper, sub: "#A1A1AA", accent: PAL.lime },
+  footer: { bg: PAL.ink, fg: PAL.paper, sub: "#B8B5C0", accent: PAL.lime },
 };
 
 export const THEMES = {
@@ -54,16 +53,16 @@ export const THEMES = {
 };
 
 export const GROUP = {
-  experience: { shape: PAL.orange, light: "#C2410C", dark: PAL.orange },
+  experience: { shape: PAL.lime, light: "#4D7C0F", dark: PAL.lime },
   education: { shape: PAL.cyan, light: "#0E7490", dark: PAL.cyan },
-  stack: { shape: PAL.amber, light: "#B45309", dark: PAL.amber },
-  projects: { shape: PAL.orange, light: "#C2410C", dark: PAL.orange },
+  stack: { shape: PAL.lime, light: "#4D7C0F", dark: PAL.lime },
+  projects: { shape: PAL.lime, light: "#4D7C0F", dark: PAL.lime },
   shipped: { shape: PAL.emerald, light: "#047857", dark: PAL.emerald },
   writing: { shape: PAL.cobalt, light: PAL.cobalt, dark: PAL.cyan },
-  connect: { shape: PAL.orange, light: "#C2410C", dark: PAL.orange },
-  now: { shape: PAL.emerald, light: "#047857", dark: PAL.emerald },
+  connect: { shape: PAL.lime, light: "#4D7C0F", dark: PAL.lime },
+  now: { shape: PAL.lime, light: "#4D7C0F", dark: PAL.lime },
   more: { shape: PAL.cyan, light: PAL.cobalt, dark: PAL.cyan },
 };
 export const accentText = (group, t) => GROUP[group][t.name];
 
-export const CYCLE = [PAL.orange, PAL.cobalt, PAL.cyan, PAL.amber, PAL.emerald, "#E11D48"];
+export const CYCLE = [PAL.lime, PAL.cyan, PAL.cobalt, PAL.emerald, PAL.amber, "#FB7185"];

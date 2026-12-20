@@ -48,7 +48,7 @@ function draw(stats) {
       b += delayed(
         sq(P + i * (bw + 6), cy0 + chH - bh, bw, bh, {
           r: Math.min(R.chip, bw / 2),
-          fill: isMax ? PAL.orange : PAL.paper,
+          fill: isMax ? PAL.lime : PAL.paper,
           opacity: isMax ? 1 : 0.28,
         }),
         "grow",
@@ -91,8 +91,8 @@ function draw(stats) {
 
   const decor =
     deco(shapes.blob(w - 30, 50, 130, PAL.cyan, 0.28), "fade", 0) +
-    deco(shapes.dots(w - 135, 32, 7, 5, 16, PAL.amber, 1.8, 0.35), "fade", 0.2) +
-    deco(shapes.block(w - 58, 120, 62, 18, PAL.orange, R.tile), "spin", 0.35) +
+    deco(shapes.dots(w - 135, 32, 7, 5, 16, PAL.lime, 1.8, 0.35), "fade", 0.2) +
+    deco(shapes.block(w - 58, 120, 62, 18, PAL.lime, R.tile), "spin", 0.35) +
     shapes.grain(w, h, 0.05);
 
   return { w, h, body: b, decor, bg: C.bg, title: `GitHub stats: ${n} contributions all time` };

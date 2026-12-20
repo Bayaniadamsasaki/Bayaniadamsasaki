@@ -30,8 +30,8 @@
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <defs><clipPath id="card"><path d="M30 0H254A30 30 0 0 1 254 60H30A30 30 0 0 1 30 0Z"/></clipPath></defs>
 <g transform="translate(8 8)">
-<path d="M30 0H254A30 30 0 0 1 254 60H30A30 30 0 0 1 30 0Z" fill="#FF521B"/>
+<path d="M30 0H254A30 30 0 0 1 254 60H30A30 30 0 0 1 30 0Z" fill="#CBF363"/>
 <g clip-path="url(#card)"></g>
-<g class="pop" style="animation-delay:0.00s"><path transform="translate(24 18) scale(1)" d="M3 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2.4V18h18V6.4l-9 6.3-9-6.3ZM4.6 6l7.4 5.2L19.4 6H4.6Z" fill="#0B0B0E"/></g><g class="rise" style="animation-delay:0.06s"><text x="58" y="36.5" font-family="PDisplay" font-size="17" letter-spacing="-0.60" fill="#0B0B0E">Email me</text></g><g class="pop" style="animation-delay:0.12s"><path d="M253 15H253A15 15 0 0 1 253 45H253A15 15 0 0 1 253 15Z" fill="#0B0B0E"/><path d="M247.6 35.4L258.4 24.6M249.76 24.6H258.4V33.24" fill="none" stroke="#FF521B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="pop" style="animation-delay:0.00s"><path transform="translate(24 18) scale(1)" d="M3 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2.4V18h18V6.4l-9 6.3-9-6.3ZM4.6 6l7.4 5.2L19.4 6H4.6Z" fill="#0B0B0E"/></g><g class="rise" style="animation-delay:0.06s"><text x="58" y="36.5" font-family="PDisplay" font-size="17" letter-spacing="-0.60" fill="#0B0B0E">Email me</text></g><g class="pop" style="animation-delay:0.12s"><path d="M253 15H253A15 15 0 0 1 253 45H253A15 15 0 0 1 253 15Z" fill="#0B0B0E"/><path d="M247.6 35.4L258.4 24.6M249.76 24.6H258.4V33.24" fill="none" stroke="#CBF363" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
 </g>
 </svg>

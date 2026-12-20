@@ -43,7 +43,7 @@ function draw(stats) {
   b += anim(
     ring(rcx, rcy, ringR, act.activeDays / 365, {
       color: C.fg,
-      track: "#C93D10",
+      track: "#A3C849",
       sw: 10,
       delay: 0.45,
     }) +

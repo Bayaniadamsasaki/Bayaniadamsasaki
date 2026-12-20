@@ -4,7 +4,7 @@ import { LOUD, PAL, R } from "../render/theme.mjs";
 import { W } from "./kit.mjs";
 
 const C = LOUD.languages;
-const SER = [PAL.orange, PAL.cyan, PAL.cobalt, PAL.amber, PAL.emerald, PAL.paper];
+const SER = [PAL.lime, PAL.cyan, PAL.cobalt, PAL.emerald, PAL.amber, PAL.paper];
 
 export function tiles({ stats, profile }) {
   const langs = stats.languages.filter((l) => l.pct > 0).slice(0, 6);
@@ -31,7 +31,7 @@ function draw(langs) {
   const ty = P + 30 + size * 0.8;
   b += anim(text(P - 3, ty, top.name, { f: "display", size, fill: C.fg }), "rise");
   const tw = width(top.name, "display", size);
-  b += anim(text(P + tw + 10, ty, `${top.pct}%`, { f: "display", size: 32, fill: PAL.orange }), "pop");
+  b += anim(text(P + tw + 10, ty, `${top.pct}%`, { f: "display", size: 32, fill: PAL.lime }), "pop");
 
   // Stacked pill bar
   const by = ty + 32;
