@@ -19,7 +19,7 @@
     },
     {
       "year": 2026,
-      "count": 81
+      "count": 94
     }
   ],
   "oss": {
@@ -49,25 +49,25 @@
   },
   "wakatime": null,
   "latestRepo": {
-    "name": "bypass-cf",
-    "url": "https://github.com/Bayaniadamsasaki/bypass-cf",
+    "name": "cyber-explorer",
+    "url": "https://github.com/Bayaniadamsasaki/cyber-explorer",
     "description": null,
-    "pushedAt": "2026-10-21"
+    "pushedAt": "2026-12-28"
   },
   "createdAt": "2022-07-31T05:14:52Z",
   "followers": 17,
   "following": 15,
   "allTime": {
-    "contributions": 366,
-    "commits": 353,
+    "contributions": 379,
+    "commits": 365,
     "prs": 5,
     "issues": 0,
     "reviews": 0,
     "restricted": 0
   },
   "recent": {
-    "contributions": 81,
-    "commits": 70,
+    "contributions": 94,
+    "commits": 82,
     "prs": 0,
     "issues": 0,
     "reviews": 0,
@@ -1897,6 +1897,11 @@
         "date": "2026-12-27",
         "contributionCount": 0,
         "weekday": 0
+      },
+      {
+        "date": "2026-12-28",
+        "contributionCount": 13,
+        "weekday": 1
       }
     ],
     "languageWeights": [
@@ -1922,6 +1927,29 @@
         "edges": [
           {
             "size": 102468,
+            "node": {
+              "name": "JavaScript"
+            }
+          }
+        ]
+      },
+      {
+        "weight": 12,
+        "edges": [
+          {
+            "size": 460712,
+            "node": {
+              "name": "TypeScript"
+            }
+          },
+          {
+            "size": 3577,
+            "node": {
+              "name": "CSS"
+            }
+          },
+          {
+            "size": 465,
             "node": {
               "name": "JavaScript"
             }
@@ -2048,8 +2076,8 @@
     ]
   },
   "repos": {
-    "total": 56,
-    "public": 56,
+    "total": 57,
+    "public": 57,
     "private": 0,
     "stars": 177,
     "forks": 2,
@@ -3154,6 +3182,29 @@
         "weight": 1,
         "edges": [
           {
+            "size": 460712,
+            "node": {
+              "name": "TypeScript"
+            }
+          },
+          {
+            "size": 3577,
+            "node": {
+              "name": "CSS"
+            }
+          },
+          {
+            "size": 465,
+            "node": {
+              "name": "JavaScript"
+            }
+          }
+        ]
+      },
+      {
+        "weight": 1,
+        "edges": [
+          {
             "size": 13810,
             "node": {
               "name": "Python"
@@ -3164,6 +3215,14 @@
     ]
   },
   "recentRepos": [
+    {
+      "name": "cyber-explorer",
+      "url": "https://github.com/Bayaniadamsasaki/cyber-explorer",
+      "description": null,
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-12-28"
+    },
     {
       "name": "bypass-cf",
       "url": "https://github.com/Bayaniadamsasaki/bypass-cf",
@@ -3203,14 +3262,6 @@
       "language": "JavaScript",
       "stars": 3,
       "pushedAt": "2025-08-08"
-    },
-    {
-      "name": "Sistem-Informasi-Akuntansi",
-      "url": "https://github.com/Bayaniadamsasaki/Sistem-Informasi-Akuntansi",
-      "description": "Manajemen Toko Akuntansi ",
-      "language": "PHP",
-      "stars": 2,
-      "pushedAt": "2025-08-04"
     }
   ],
   "projects": {
