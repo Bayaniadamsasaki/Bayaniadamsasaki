@@ -19,7 +19,7 @@
     },
     {
       "year": 2026,
-      "count": 94
+      "count": 109
     }
   ],
   "oss": {
@@ -52,32 +52,27 @@
     "name": "cyber-explorer",
     "url": "https://github.com/Bayaniadamsasaki/cyber-explorer",
     "description": null,
-    "pushedAt": "2026-12-28"
+    "pushedAt": "2026-12-29"
   },
   "createdAt": "2022-07-31T05:14:52Z",
   "followers": 17,
   "following": 15,
   "allTime": {
-    "contributions": 379,
-    "commits": 365,
+    "contributions": 394,
+    "commits": 380,
     "prs": 5,
     "issues": 0,
     "reviews": 0,
     "restricted": 0
   },
   "recent": {
-    "contributions": 94,
-    "commits": 82,
+    "contributions": 109,
+    "commits": 97,
     "prs": 0,
     "issues": 0,
     "reviews": 0,
     "restricted": 0,
     "days": [
-      {
-        "date": "2025-12-28",
-        "contributionCount": 0,
-        "weekday": 0
-      },
       {
         "date": "2025-12-29",
         "contributionCount": 0,
@@ -1900,8 +1895,13 @@
       },
       {
         "date": "2026-12-28",
-        "contributionCount": 13,
+        "contributionCount": 17,
         "weekday": 1
+      },
+      {
+        "date": "2026-12-29",
+        "contributionCount": 11,
+        "weekday": 2
       }
     ],
     "languageWeights": [
@@ -1923,10 +1923,22 @@
         ]
       },
       {
-        "weight": 19,
+        "weight": 27,
         "edges": [
           {
-            "size": 102468,
+            "size": 972098,
+            "node": {
+              "name": "TypeScript"
+            }
+          },
+          {
+            "size": 12528,
+            "node": {
+              "name": "CSS"
+            }
+          },
+          {
+            "size": 465,
             "node": {
               "name": "JavaScript"
             }
@@ -1934,22 +1946,10 @@
         ]
       },
       {
-        "weight": 12,
+        "weight": 19,
         "edges": [
           {
-            "size": 460712,
-            "node": {
-              "name": "TypeScript"
-            }
-          },
-          {
-            "size": 3577,
-            "node": {
-              "name": "CSS"
-            }
-          },
-          {
-            "size": 465,
+            "size": 102468,
             "node": {
               "name": "JavaScript"
             }
@@ -3182,13 +3182,13 @@
         "weight": 1,
         "edges": [
           {
-            "size": 460712,
+            "size": 972098,
             "node": {
               "name": "TypeScript"
             }
           },
           {
-            "size": 3577,
+            "size": 12528,
             "node": {
               "name": "CSS"
             }
@@ -3221,7 +3221,7 @@
       "description": null,
       "language": "TypeScript",
       "stars": 0,
-      "pushedAt": "2026-12-28"
+      "pushedAt": "2026-12-29"
     },
     {
       "name": "bypass-cf",
